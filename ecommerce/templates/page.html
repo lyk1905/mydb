@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="top">
+    <a class="brand" href="/">
+      <span class="brand-mark">巷</span>
+      <span>
+        <span class="brand-name">南巷</span>
+        <span class="brand-note">日用器物</span>
+      </span>
+    </a>
+    <button class="basket-open" type="button" data-open-basket>
+      篮子 <span data-basket-count>0</span>
+    </button>
+  </header>
+
+  <p class="banner">示例商品，价格与库存只供浏览，这里不收款、不发货。</p>
+
+  {{if eq .Page "catalog"}}
+  <section class="finder">
+    <form class="search" method="get" action="/">
+      {{if .Category}}<input type="hidden" name="category" value="{{.Category}}">{{end}}
+      <label for="q">找器物</label>
+      <input id="q" name="q" value="{{.Query}}" maxlength="40" placeholder="名称、材质或产地" autocomplete="off">
+      <button type="submit">查找</button>
+    </form>
+    <nav class="chips" aria-label="分类">
+      {{range .Categories}}
+      <a class="{{if .Active}}is-active{{end}}" href="{{.Href}}">{{.Name}}</a>
+      {{end}}
+    </nav>
+  </section>
+  <main id="main">
+    <p class="count">{{.Total}} 件</p>
+    {{if .Products}}
+    <div class="grid">
+      {{range .Products}}
+      <article class="card">
+        <a class="card-link" href="/products/{{.ID}}">
+          <div class="swatch">{{swatch .}}</div>
+          <p class="kicker">{{.Category}}</p>
+          <h2>{{.Name}}</h2>
+          <p class="summary">{{.Summary}}</p>
+        </a>
+        <div class="card-foot">
+          <span class="price">{{price .PriceCents}}</span>
+          <button type="button" data-add data-id="{{.ID}}" data-name="{{.Name}}" data-price="{{.PriceCents}}" {{if not .InStock}}disabled{{end}}>
+            {{if .InStock}}放入篮子{{else}}缺货{{end}}
+          </button>
+        </div>
+      </article>
+      {{end}}
+    </div>
+    {{else}}
+    <p class="empty">没有找到{{if .Query}}与「{{.Query}}」有关的{{end}}器物。</p>
+    {{end}}
+  </main>
+  {{else if eq .Page "detail"}}
+  <main id="main" class="detail">
+    <p class="crumb"><a href="/">南巷</a> / <a href="/?category={{.Current.Category}}">{{.Current.Category}}</a> / {{.Current.Name}}</p>
+    <div class="detail-layout">
+      <div class="swatch swatch-large">{{swatch .Current}}</div>
+      <div>
+        <p class="kicker">{{.Current.Category}}</p>
+        <h1>{{.Current.Name}}</h1>
+        <p class="lead">{{.Current.Summary}}</p>
+        <p class="price price-large">{{price .Current.PriceCents}}</p>
+        <p class="stock">{{stock .Current.Stock}}</p>
+        <button class="add-large" type="button" data-add data-id="{{.Current.ID}}" data-name="{{.Current.Name}}" data-price="{{.Current.PriceCents}}" {{if not .Current.InStock}}disabled{{end}}>
+          {{if .Current.InStock}}放入篮子{{else}}暂时缺货{{end}}
+        </button>
+        <p class="description">{{.Current.Description}}</p>
+        <dl class="facts">
+          <div><dt>材质</dt><dd>{{.Current.Material}}</dd></div>
+          <div><dt>产地</dt><dd>{{.Current.Origin}}</dd></div>
+        </dl>
+      </div>
+    </div>
+    {{if .Related}}
+    <h2 class="related-title">同一类里还有</h2>
+    <div class="grid grid-compact">
+      {{range .Related}}
+      <article class="card">
+        <a class="card-link" href="/products/{{.ID}}">
+          <div class="swatch">{{swatch .}}</div>
+          <h2>{{.Name}}</h2>
+          <p class="price">{{price .PriceCents}}</p>
+        </a>
+      </article>
+      {{end}}
+    </div>
+    {{end}}
+  </main>
+  {{else}}
+  <main id="main" class="missing">
+    <h1>没有这件器物</h1>
+    <p>地址可能写错了。<a href="/">回到南巷</a></p>
+  </main>
+  {{end}}
+
+  <aside class="basket" data-basket hidden>
+    <div class="basket-panel">
+      <header>
+        <h2>篮子</h2>
+        <button type="button" data-close-basket>关闭</button>
+      </header>
+      <ul data-basket-list></ul>
+      <p class="basket-empty" data-basket-empty>还是空的。</p>
+      <p class="basket-total">合计 <strong data-basket-total>¥0.00</strong></p>
+      <p class="basket-note">篮子只保存在这台浏览器里。示例站点不结算。</p>
+    </div>
+  </aside>
+  <footer>南巷 · 商品由 Go 服务直接提供</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
