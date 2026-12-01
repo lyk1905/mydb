@@ -1,0 +1,60 @@
+services:
+  # Directus Headless CMS (default SQLite for zero-friction local startup;
+  # to point Directus at a MySQL/MyDB instance, switch DB_CLIENT=mysql and
+  # configure DB_HOST / DB_PORT / DB_DATABASE / DB_USER / DB_PASSWORD).
+  directus:
+    image: directus/directus:11
+    ports:
+      - "8055:8055"
+    environment:
+      SECRET: "${DIRECTUS_SECRET:-replace-with-a-long-random-secret-key}"
+      DB_CLIENT: "${DIRECTUS_DB_CLIENT:-sqlite3}"
+      DB_FILENAME: "/directus/database/data.db"
+      # Uncomment below (and start the mydb profile) if connecting to MyDB / MySQL:
+      # DB_CLIENT: "mysql"
+      # DB_HOST: "mydb"
+      # DB_PORT: "8738"
+      # DB_DATABASE: "test"
+      # DB_USER: "app"
+      # DB_PASSWORD: "app-password"
+      ADMIN_EMAIL: "${DIRECTUS_EMAIL:-admin@example.com}"
+      ADMIN_PASSWORD: "${DIRECTUS_PASSWORD:-admin-password}"
+      PUBLIC_URL: "${DIRECTUS_PUBLIC_URL:-http://localhost:8055}"
+      WEBSOCKETS_ENABLED: "false"
+    volumes:
+      - directus_database:/directus/database
+      - directus_uploads:/directus/uploads
+
+  # Optional MyDB database service from the parent repository
+  mydb:
+    image: ninedata/mydb:latest
+    profiles: ["mydb"]
+    ports:
+      - "127.0.0.1:8738:8738"
+    environment:
+      MYDB_ROOT_PASSWORD: "${MYDB_ROOT_PASSWORD:-root}"
+    volumes:
+      - mydb_data:/var/lib/mydb
+
+  beego-shop:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - directus
+    ports:
+      - "8080:8080"
+    environment:
+      BEEGO_HTTP_PORT: "8080"
+      BEEGO_RUNMODE: "prod"
+      SHOP_DATA_SOURCE: "directus"
+      DIRECTUS_URL: "http://directus:8055"
+      DIRECTUS_PUBLIC_URL: "${DIRECTUS_PUBLIC_URL:-http://localhost:8055}"
+      DIRECTUS_TOKEN: "${DIRECTUS_TOKEN:-}"
+      DIRECTUS_EMAIL: "${DIRECTUS_EMAIL:-admin@example.com}"
+      DIRECTUS_PASSWORD: "${DIRECTUS_PASSWORD:-admin-password}"
+
+volumes:
+  directus_database:
+  directus_uploads:
+  mydb_data:
