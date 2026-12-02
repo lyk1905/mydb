@@ -1,0 +1,155 @@
+:root {
+  --paper: #f3ecdf;
+  --paper-2: #e7dccb;
+  --card: #fbf7f0;
+  --ink: #1e1a16;
+  --muted: #6d645b;
+  --line: rgba(30, 26, 22, 0.16);
+  --rust: #b84324;
+  --moss: #3f5c4b;
+  --shadow: 0 16px 40px rgba(60, 40, 20, 0.08);
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Avenir Next", "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+h1, h2, p { margin: 0; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 0.8rem;
+}
+.skip:focus { top: 1rem; }
+
+.top, .finder, main, footer { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 1.4rem 0 0.6rem;
+}
+.brand { display: flex; gap: 0.8rem; align-items: center; text-decoration: none; }
+.brand-mark {
+  width: 3rem; height: 3rem; display: grid; place-items: center;
+  border: 1px solid var(--ink); border-radius: 50%;
+  font-family: "Iowan Old Style", Palatino, "Songti SC", serif;
+  font-size: 1.5rem;
+}
+.brand-name {
+  display: block;
+  font-family: "Iowan Old Style", Palatino, "Songti SC", serif;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+.brand-note { display: block; color: var(--muted); letter-spacing: 0.28em; font-size: 0.78rem; margin-top: 0.35rem; }
+.basket-open, .search button, .card-foot button, .add-large, .basket-panel button {
+  border: 1px solid var(--ink);
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+}
+.basket-open { background: var(--ink); color: var(--paper); }
+.basket-open span {
+  display: inline-grid; place-items: center; min-width: 1.4rem; margin-left: 0.25rem;
+  background: var(--rust); color: white; border-radius: 999px; font-size: 0.8rem;
+}
+
+.banner {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0.8rem auto 0;
+  padding: 0.7rem 0.9rem;
+  background: #f6e7c8;
+  border-left: 4px solid var(--rust);
+}
+
+.finder { padding: 1.2rem 0 0.2rem; }
+.search { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.search input {
+  flex: 1 1 16rem;
+  border: none;
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  padding: 0.7rem 0.1rem;
+  outline: none;
+}
+.search button { background: var(--moss); color: #f6f3ea; border-color: var(--moss); }
+.chips { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 1rem; }
+.chips a { text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.75rem; }
+.chips a.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+main { padding: 1rem 0 3rem; }
+.count { color: var(--muted); margin-bottom: 0.8rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+.card-link { display: block; padding-bottom: 0.2rem; text-decoration: none; }
+.swatch { background: var(--paper-2); }
+.swatch svg { display: block; width: 100%; height: auto; }
+.kicker { color: var(--rust); letter-spacing: 0.16em; font-size: 0.75rem; margin: 0.85rem 1rem 0.2rem; }
+.card h2, .summary, .card .price { margin-inline: 1rem; }
+.card h2 { font-family: "Iowan Old Style", Palatino, "Songti SC", serif; font-size: 1.45rem; font-weight: 500; }
+.summary { color: var(--muted); margin-top: 0.35rem; line-height: 1.5; min-height: 3em; }
+.card-foot, .card .price { margin-bottom: 1rem; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; margin: auto 1rem 1rem; }
+.price { font-variant-numeric: tabular-nums; font-weight: 650; }
+.card-foot button:disabled, .add-large:disabled { opacity: 0.45; cursor: not-allowed; }
+.empty, .missing { padding: 2rem 0; font-size: 1.2rem; }
+
+.detail-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1.5rem; align-items: start; }
+.swatch-large { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+.crumb { color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--moss); }
+.detail h1 { font-family: "Iowan Old Style", Palatino, "Songti SC", serif; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 500; letter-spacing: -0.03em; }
+.lead { font-size: 1.15rem; margin-top: 0.6rem; }
+.price-large { font-size: 1.8rem; margin-top: 0.8rem; }
+.stock { color: var(--muted); margin: 0.3rem 0 0.9rem; }
+.add-large { background: var(--rust); color: white; border-color: var(--rust); padding-inline: 1.3rem; }
+.description { line-height: 1.7; margin-top: 1.1rem; max-width: 38rem; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1.2rem; }
+.facts div { border-top: 1px solid var(--line); padding-top: 0.55rem; }
+.facts dt { color: var(--muted); font-size: 0.8rem; }
+.facts dd { margin: 0.2rem 0 0; }
+.related-title { margin: 2rem 0 0.8rem; font-weight: 560; }
+.grid-compact .summary { display: none; }
+
+.basket { position: fixed; inset: 0; background: rgba(30, 26, 22, 0.28); display: grid; justify-content: end; }
+.basket[hidden] { display: none; }
+.basket-panel {
+  width: min(24rem, 100vw);
+  height: 100%;
+  background: var(--card);
+  padding: 1.1rem;
+  overflow: auto;
+  box-shadow: var(--shadow);
+}
+.basket-panel header { display: flex; justify-content: space-between; align-items: center; }
+.basket-panel ul { list-style: none; padding: 0; margin: 1rem 0; }
+.basket-row { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+.basket-row button { padding: 0.2rem 0.55rem; }
+.basket-total { display: flex; justify-content: space-between; }
+.basket-note, footer { color: var(--muted); }
+.basket-empty[hidden] { display: none; }
+footer { padding-bottom: 2rem; }
+
+@media (max-width: 760px) {
+  .detail-layout, .facts { grid-template-columns: 1fr; }
+  .top { align-items: center; }
+}
